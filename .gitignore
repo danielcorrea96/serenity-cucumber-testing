@@ -1,0 +1,22 @@
+# Build
+build/
+target/
+.gradle/
+.kotlin/
+
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.project
+.classpath
+.settings/
+bin/
+
+# SO
+.DS_Store
+
+# Secretos / entorno local
+.env
+*.env
