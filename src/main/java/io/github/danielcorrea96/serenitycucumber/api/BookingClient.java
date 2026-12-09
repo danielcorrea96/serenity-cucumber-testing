@@ -26,13 +26,16 @@ public final class BookingClient {
 
     /** Crea la reserva y devuelve su id. */
     public static int create(Booking booking) {
-        return given().baseUri(TestConfig.bookerUrl())
+        Response response = given().baseUri(TestConfig.bookerUrl())
                 .contentType(ContentType.JSON)
                 .accept(ContentType.JSON)
                 .body(booking.toBody())
-                .post("/booking")
-                .jsonPath()
-                .getInt("bookingid");
+                .post("/booking");
+        if (response.statusCode() != 200) {
+            throw new IllegalStateException(
+                    "POST /booking respondió " + response.statusCode() + ": " + response.asString());
+        }
+        return response.jsonPath().getInt("bookingid");
     }
 
     public static void get(int bookingId) {
