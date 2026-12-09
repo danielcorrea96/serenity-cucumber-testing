@@ -8,6 +8,8 @@ import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.actors.OnStage;
 import net.serenitybdd.screenplay.actors.OnlineCast;
 import net.thucydides.core.webdriver.ThucydidesWebDriverSupport;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebDriver;
 
 /** Prepara el escenario: un elenco de actores nuevo por escenario y el tipo de parámetro {actor}. */
 public class Hooks {
@@ -21,10 +23,12 @@ public class Hooks {
     @After
     public void logPageOnFailure(Scenario scenario) {
         if (scenario.isFailed() && ThucydidesWebDriverSupport.isDriverInstantiated()) {
-            var driver = ThucydidesWebDriverSupport.getDriver();
-            String source = driver.getPageSource();
+            WebDriver driver = ThucydidesWebDriverSupport.getDriver();
+            Object buttons = ((JavascriptExecutor) driver).executeScript(
+                    "return Array.from(document.querySelectorAll('button')).map(b => "
+                            + "(b.getAttribute('data-test') || b.id || '?') + ' [' + b.textContent.trim() + ']').join(' | ');");
             System.out.println("[diagnóstico] " + scenario.getName() + " | URL=" + driver.getCurrentUrl()
-                    + " | HTML=" + source.substring(0, Math.min(source.length(), 1500)));
+                    + " | botones=" + buttons);
         }
     }
 
