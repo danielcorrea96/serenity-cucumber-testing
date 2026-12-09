@@ -87,6 +87,8 @@ tasks.register<Test>("e2eTest") {
     classpath = sourceSets.test.get().runtimeClasspath
     useJUnitPlatform { includeEngines("junit-platform-suite") }
     outputs.upToDateWhen { false }
+    // Muestra en el log lo que imprime el hook de diagnóstico cuando falla un escenario web.
+    testLogging.showStandardStreams = true
     // Borra resultados de Serenity de ejecuciones anteriores para que el informe solo muestre esta.
     doFirst { delete(layout.projectDirectory.dir("target/site/serenity")) }
     finalizedBy(tasks.named("aggregate"))
