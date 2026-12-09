@@ -28,7 +28,7 @@ public final class BookingClient {
     public static int create(Booking booking) {
         Response response = given().baseUri(TestConfig.bookerUrl())
                 .contentType(ContentType.JSON)
-                .accept(ContentType.JSON)
+                .header("Accept", "application/json")
                 .body(booking.toBody())
                 .post("/booking");
         if (response.statusCode() != 200) {
@@ -40,14 +40,14 @@ public final class BookingClient {
 
     public static void get(int bookingId) {
         given().baseUri(TestConfig.bookerUrl())
-                .accept(ContentType.JSON)
+                .header("Accept", "application/json")
                 .get("/booking/{id}", bookingId);
     }
 
     public static void update(int bookingId, Booking booking, String token) {
         given().baseUri(TestConfig.bookerUrl())
                 .contentType(ContentType.JSON)
-                .accept(ContentType.JSON)
+                .header("Accept", "application/json")
                 .cookie("token", token)
                 .body(booking.toBody())
                 .put("/booking/{id}", bookingId);

@@ -1,6 +1,5 @@
 package io.github.danielcorrea96.serenitycucumber.tasks;
 
-import static net.serenitybdd.screenplay.matchers.WebElementStateMatchers.isVisible;
 
 import io.github.danielcorrea96.serenitycucumber.screens.CartScreen;
 import io.github.danielcorrea96.serenitycucumber.screens.CheckoutScreen;
@@ -11,7 +10,6 @@ import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.Tasks;
 import net.serenitybdd.screenplay.actions.Click;
 import net.serenitybdd.screenplay.actions.Enter;
-import net.serenitybdd.screenplay.waits.WaitUntil;
 
 /** Recorre el checkout: abre el carrito, pulsa Checkout y rellena los datos del comprador. */
 public class Checkout implements Task {
@@ -35,8 +33,7 @@ public class Checkout implements Task {
     @Step("{0} hace el checkout con nombre '#firstName', apellido '#lastName' y código postal '#postalCode'")
     public <T extends Actor> void performAs(T actor) {
         actor.attemptsTo(
-                Click.on(InventoryScreen.CART_LINK),
-                WaitUntil.the(CartScreen.CHECKOUT_BUTTON, isVisible()),
+                ClickUntil.on(InventoryScreen.CART_LINK, CartScreen.CHECKOUT_BUTTON),
                 Click.on(CartScreen.CHECKOUT_BUTTON),
                 Enter.theValue(firstName).into(CheckoutScreen.FIRST_NAME),
                 Enter.theValue(lastName).into(CheckoutScreen.LAST_NAME),
