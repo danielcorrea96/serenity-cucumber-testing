@@ -5,7 +5,6 @@ import net.serenitybdd.annotations.Step;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.Tasks;
-import net.serenitybdd.screenplay.actions.Click;
 
 /** Quita un producto del carrito desde el catálogo. */
 public class RemoveFromCart implements Task {
@@ -23,6 +22,6 @@ public class RemoveFromCart implements Task {
     @Override
     @Step("{0} quita del carrito: #product")
     public <T extends Actor> void performAs(T actor) {
-        actor.attemptsTo(Click.on(InventoryScreen.removeButtonOf(product)));
+        actor.attemptsTo(ClickUntil.on(InventoryScreen.removeButtonOf(product), InventoryScreen.addButtonOf(product)));
     }
 }

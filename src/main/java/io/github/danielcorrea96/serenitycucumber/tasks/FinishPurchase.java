@@ -5,7 +5,6 @@ import net.serenitybdd.annotations.Step;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.Tasks;
-import net.serenitybdd.screenplay.actions.Click;
 
 /** Confirma la compra desde el resumen. */
 public class FinishPurchase implements Task {
@@ -17,6 +16,6 @@ public class FinishPurchase implements Task {
     @Override
     @Step("{0} finaliza la compra")
     public <T extends Actor> void performAs(T actor) {
-        actor.attemptsTo(Click.on(CheckoutScreen.FINISH_BUTTON));
+        actor.attemptsTo(ClickUntil.on(CheckoutScreen.FINISH_BUTTON, CheckoutScreen.CONFIRMATION));
     }
 }

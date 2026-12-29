@@ -8,7 +8,6 @@ import net.serenitybdd.annotations.Step;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.Tasks;
-import net.serenitybdd.screenplay.actions.Click;
 import net.serenitybdd.screenplay.actions.Enter;
 
 /** Recorre el checkout: abre el carrito, pulsa Checkout y rellena los datos del comprador. */
@@ -34,10 +33,10 @@ public class Checkout implements Task {
     public <T extends Actor> void performAs(T actor) {
         actor.attemptsTo(
                 ClickUntil.on(InventoryScreen.CART_LINK, CartScreen.CHECKOUT_BUTTON),
-                Click.on(CartScreen.CHECKOUT_BUTTON),
+                ClickUntil.on(CartScreen.CHECKOUT_BUTTON, CheckoutScreen.FIRST_NAME),
                 Enter.theValue(firstName).into(CheckoutScreen.FIRST_NAME),
                 Enter.theValue(lastName).into(CheckoutScreen.LAST_NAME),
                 Enter.theValue(postalCode).into(CheckoutScreen.POSTAL_CODE),
-                Click.on(CheckoutScreen.CONTINUE_BUTTON));
+                ClickUntil.on(CheckoutScreen.CONTINUE_BUTTON, CheckoutScreen.CONTINUE_RESULT));
     }
 }
