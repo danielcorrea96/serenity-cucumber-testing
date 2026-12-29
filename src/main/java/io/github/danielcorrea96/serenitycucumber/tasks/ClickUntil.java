@@ -9,6 +9,7 @@ import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.Tasks;
 import net.serenitybdd.screenplay.abilities.BrowseTheWeb;
 import net.serenitybdd.screenplay.actions.Click;
+import net.serenitybdd.screenplay.actions.JavaScriptClick;
 import net.serenitybdd.screenplay.targets.Target;
 import net.serenitybdd.screenplay.waits.WaitUntil;
 import org.openqa.selenium.TimeoutException;
@@ -17,7 +18,8 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 /**
  * Hace clic y comprueba que la página reaccionó (aparece otro elemento). Si el clic se pierde, por ejemplo
  * porque la página aún se está montando, lo repite hasta {@value #MAX_ATTEMPTS} veces; al final exige que el
- * elemento esperado sea visible.
+ * elemento esperado sea visible. El primer intento es un clic normal; los siguientes usan un clic por JavaScript,
+ * porque en CI el botón de SauceDemo a veces recibe el clic nativo sin reaccionar.
  */
 public class ClickUntil implements Task {
 
@@ -45,7 +47,7 @@ public class ClickUntil implements Task {
     @Step("{0} hace clic en #clickName y espera ver #expectedName")
     public <T extends Actor> void performAs(T actor) {
         for (int attempt = 1; attempt <= MAX_ATTEMPTS && !appears(actor); attempt++) {
-            actor.attemptsTo(Click.on(clickTarget));
+            actor.attemptsTo(attempt == 1 ? Click.on(clickTarget) : JavaScriptClick.on(clickTarget));
             if (attempt < MAX_ATTEMPTS) {
                 waitForReaction(actor);
             }
